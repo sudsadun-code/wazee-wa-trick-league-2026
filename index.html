@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sw">
 <head>
@@ -47,6 +46,7 @@ nav button{
 flex-shrink:0;border:1px solid #17458d;
 padding:10px 13px;border-radius:7px;
 background:#0b2865;color:white;font-weight:bold;
+cursor:pointer;
 }
 nav button.active{background:var(--gold);color:#07132e}
 .wrap{padding:10px;max-width:1500px;margin:auto}
@@ -96,6 +96,20 @@ border:2px solid var(--gold);border-radius:11px;margin-bottom:12px;
 .banner h2{color:var(--gold);margin:5px;font-size:22px}
 .banner p{font-style:italic}
 .status{color:#20ff65}
+.admin-wrap{padding:14px}
+.admin-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.admin-input{
+padding:10px;border-radius:7px;border:1px solid #087bff;
+background:#04102f;color:#fff;width:100%;max-width:260px;
+}
+.admin-btn{
+padding:10px 14px;border-radius:7px;border:0;
+background:var(--gold);color:#07132e;font-weight:bold;cursor:pointer;
+}
+.admin-btn.green{background:#20ff65;color:#020817}
+.admin-btn.ghost{background:#0b2865;color:#fff;border:1px solid #087bff}
+.admin-tools{display:none;margin-top:14px;border-top:1px solid #ffffff24;padding-top:14px}
+.admin-tools.open{display:block}
 footer{
 background:#020817;border-top:2px solid var(--gold);
 padding:16px 8px;text-align:center;font-size:12px;
@@ -125,6 +139,7 @@ padding:16px 8px;text-align:center;font-size:12px;
 <button data-p="scorers">🥇 Top Scorers</button>
 <button data-p="stats">📊 Player Stats</button>
 <button data-p="about">ℹ️ About</button>
+<button data-p="admin">🔐 Admin</button>
 </nav>
 
 <div class="wrap">
@@ -247,6 +262,36 @@ padding:16px 8px;text-align:center;font-size:12px;
 </div>
 </section>
 
+<section id="admin" class="panel">
+<div class="box">
+<div class="head"><span>🔐 ADMIN CENTER</span><span>WAZEE WA TRIC</span></div>
+<div class="admin-wrap">
+<p style="margin:0 0 8px 0">Ingiza PIN yako ya Admin kufungua zana za ligi:</p>
+<div class="admin-row">
+<input id="adminPin" class="admin-input" type="password" placeholder="Weka PIN ya Admin">
+<button id="adminLoginBtn" class="admin-btn" type="button">Fungua Admin</button>
+</div>
+<div id="adminMsg" style="margin-top:10px;color:#ffcf18;font-weight:bold"></div>
+
+<div id="adminTools" class="admin-tools">
+<div class="list" style="margin-bottom:12px">
+<div><span>Chanzo cha mwisho</span><b id="admSource">-</b></div>
+<div><span>Muda wa mwisho kusoma</span><b id="admTime">-</b></div>
+<div><span>Firebase URL</span><b id="admFbState">Imeunganishwa</b></div>
+</div>
+<div class="admin-row">
+<button id="admRefreshBtn" class="admin-btn green" type="button">🔄 Force Sync Now</button>
+<button id="admToggleAutoBtn" class="admin-btn ghost" type="button">⏱ Auto-Refresh: ON</button>
+<button id="admLockBtn" class="admin-btn ghost" type="button">🔒 Funga Admin</button>
+</div>
+<p style="margin:12px 0 0 0;font-size:12px;color:#dce8ff">
+Kumbuka: PIN ya kwenye HTML inazuia mibofyo ya kawaida tu; ulinzi halisi wa kuandika data upo kwenye Firebase Rules na Apps Script.
+</p>
+</div>
+</div>
+</div>
+</section>
+
 </div>
 
 <footer>
@@ -258,8 +303,13 @@ padding:16px 8px;text-align:center;font-size:12px;
 </footer>
 
 <script>
-
+const ADMIN_PIN="2026";
+const FIREBASE_URL="https://wazee-wa-trick-league-default-rtdb.firebaseio.com/.json";
 const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vQ42vpY5kO29E1oqR-O6bAEL4p7Bkfjebs9EwxD8WxewTyOpbNuCACXpHbyPm83f0rvy39RVV3DIoqo/pub?output=csv";
+
+let autoTimer=null;
+let autoEnabled=true;
+let lastSource="-";
 
 function parseCSV(t){
 const out=[];let r=[],v="",q=false;
@@ -300,15 +350,28 @@ const html=arr.length
 ids.forEach(id=>document.getElementById(id).innerHTML=html);
 }
 
-async function load(){
+async function getRows(){
 try{
+const fbRes=await fetch(FIREBASE_URL+'?t='+Date.now(),{cache:'no-store'});
+if(fbRes.ok){
+const fbData=await fbRes.json();
+if(Array.isArray(fbData)&&fbData.length>1){lastSource="Firebase RTDB";return fbData;}
+if(fbData&&Array.isArray(fbData.sheetData)&&fbData.sheetData.length>1){lastSource="Firebase RTDB";return fbData.sheetData;}
+}
+}catch(e){}
+
 const res=await fetch(CSV_URL+'&t='+Date.now(),{cache:'no-store'});
 if(!res.ok)throw new Error('Data haijapatikana');
+lastSource="Google Sheets CSV";
+return parseCSV(await res.text());
+}
 
-const rows=parseCSV(await res.text());
+async function load(){
+try{
+const rows=await getRows();
 if(!rows.length)throw new Error('Google Sheets haina data');
 
-const h=rows[0],b=rows.slice(1);
+const b=rows.slice(1);
 const map=new Map(),resRows=[],fixRows=[];
 const ensure=n=>{
 if(!map.has(n))map.set(n,{n,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0,cs:0});
@@ -323,8 +386,8 @@ const p1=(r[1]||'').trim();
 const p2=(r[2]||'').trim();
 if(!p1||!p2)return;
 
-const a=(r[3]??'').trim();
-const z=(r[4]??'').trim();
+const a=String(r[3]??'').trim();
+const z=String(r[4]??'').trim();
 const ok=a!==''&&z!==''&&!isNaN(Number(a))&&!isNaN(Number(z));
 
 if(!ok){fixRows.push({d,p1,p2});return;}
@@ -412,12 +475,23 @@ document.getElementById('lStats').innerHTML=st.length
 ?st.map(t=>`<div><span>${esc(t.n)}</span><b>${t.p} MP · ${t.gf} GF · ${t.pts} PTS</b></div>`).join('')
 :'<div>Hakuna statistics.</div>';
 
-document.getElementById('status').textContent='🟢 Data updated successfully';
+const nowStr=new Date().toLocaleTimeString();
+document.getElementById('status').textContent='🟢 Data updated successfully ('+lastSource+')';
+document.getElementById('admSource').textContent=lastSource;
+document.getElementById('admTime').textContent=nowStr;
 
 }catch(e){
 document.getElementById('status').textContent='🔴 Imeshindwa kupakia data. Angalia internet au Google Sheets.';
 console.error(e);
 }
+}
+
+function setAutoRefresh(on){
+autoEnabled=on;
+if(autoTimer){clearInterval(autoTimer);autoTimer=null;}
+if(on){autoTimer=setInterval(load,60000);}
+const btn=document.getElementById('admToggleAutoBtn');
+if(btn)btn.textContent=on?'⏱ Auto-Refresh: ON':'⏱ Auto-Refresh: OFF';
 }
 
 document.querySelectorAll('#tabs button').forEach(btn=>{
@@ -429,9 +503,37 @@ document.getElementById(btn.dataset.p).classList.add('active');
 });
 });
 
+document.getElementById('adminLoginBtn').addEventListener('click',()=>{
+const pin=document.getElementById('adminPin').value.trim();
+const msg=document.getElementById('adminMsg');
+const tools=document.getElementById('adminTools');
+if(pin===ADMIN_PIN){
+tools.classList.add('open');
+msg.textContent='🟢 Admin imefunguliwa.';
 load();
-setInterval(load,60000);
+}else{
+tools.classList.remove('open');
+msg.textContent='🔴 PIN si sahihi.';
+}
+});
 
+document.getElementById('admRefreshBtn').addEventListener('click',()=>{
+document.getElementById('adminMsg').textContent='⏳ Inavuta data mpya...';
+load().then(()=>{document.getElementById('adminMsg').textContent='🟢 Sync imekamilika.';});
+});
+
+document.getElementById('admToggleAutoBtn').addEventListener('click',()=>{
+setAutoRefresh(!autoEnabled);
+});
+
+document.getElementById('admLockBtn').addEventListener('click',()=>{
+document.getElementById('adminTools').classList.remove('open');
+document.getElementById('adminPin').value='';
+document.getElementById('adminMsg').textContent='🔒 Admin imefungwa.';
+});
+
+load();
+setAutoRefresh(true);
 </script>
 </body>
 </html>
