@@ -1,180 +1,437 @@
+
 <!DOCTYPE html>
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WAZEE WA TRICK LEAGUE 2026</title>
+<title>WAZEE WA TRIC LEAGUE 2026</title>
+
 <style>
-body{margin:0;font-family:sans-serif;background:#041236;color:#fff}
-header{padding:14px;text-align:center;background:#020b24;border-bottom:1px solid #facc15}
-h1{margin:0;font-size:20px;color:#facc15}
-.sub{font-size:12px;color:#cbd5e1;margin-top:4px}
-nav{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#071b4d}
-nav button{border:0;padding:8px 12px;border-radius:6px;background:#102d75;color:#fff;font-weight:700;white-space:nowrap}
-nav button.active{background:#facc15;color:#020b24}
-.wrap{padding:10px}
+:root{
+--bg:#020817;
+--panel:#091f57;
+--blue:#087bff;
+--gold:#ffcf18;
+--white:#fff;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:radial-gradient(circle at top,#123477,#020817 70%);
+color:white;
+}
+header{
+text-align:center;
+padding:18px 8px;
+background:linear-gradient(120deg,#020817,#123b89,#020817);
+border-bottom:3px solid var(--gold);
+}
+.crown{font-size:42px}
+h1{
+margin:0;
+color:var(--gold);
+font-size:clamp(23px,5vw,42px);
+font-weight:1000;
+text-shadow:0 0 12px #ffb800;
+}
+.sub{font-size:12px;color:#dce8ff;margin-top:6px;letter-spacing:2px}
+.motto{margin-top:8px;color:var(--gold);font-style:italic;font-weight:bold}
+nav{
+display:flex;gap:5px;overflow-x:auto;
+padding:9px;background:#04102f;
+border-bottom:2px solid #087bff;
+position:sticky;top:0;z-index:10;
+}
+nav button{
+flex-shrink:0;border:1px solid #17458d;
+padding:10px 13px;border-radius:7px;
+background:#0b2865;color:white;font-weight:bold;
+}
+nav button.active{background:var(--gold);color:#07132e}
+.wrap{padding:10px;max-width:1500px;margin:auto}
 .panel{display:none}
 .panel.active{display:block}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.card{background:#091f57;padding:12px;border-radius:8px;text-align:center}
-.card b{display:block;font-size:20px;color:#facc15;margin-top:4px}
-.box{background:#091f57;border-radius:8px;margin-bottom:10px;overflow:hidden}
-.head{padding:9px 12px;background:#0e2b73;font-size:13px;font-weight:700;color:#facc15;display:flex;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}
+.card{
+background:linear-gradient(145deg,#103b89,#04112f);
+border:2px solid #087bff;border-radius:11px;
+padding:12px 5px;text-align:center;
+box-shadow:0 0 10px #0066ff44;
+}
+.ico{font-size:26px}
+.card small{display:block;margin-top:5px;font-weight:bold;color:#dce8ff}
+.card b{display:block;font-size:25px;color:var(--gold);margin-top:5px}
+.box{
+background:linear-gradient(145deg,#091f57,#030e2a);
+border:2px solid #087bff;border-radius:11px;
+margin-bottom:11px;overflow:hidden;
+box-shadow:0 0 10px #0066ff33;
+}
+.head{
+padding:10px;background:linear-gradient(90deg,#103c91,#071b48);
+display:flex;justify-content:space-between;
+align-items:center;font-size:13px;font-weight:900;
+}
+.head span:last-child{color:var(--gold);font-size:11px}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;min-width:560px;font-size:13px}
-th,td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;white-space:nowrap}
-th{color:#facc15;background:#05143b}
-.list div{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between}
-footer{text-align:center;padding:12px;font-size:12px;color:#cbd5e1}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:13px}
+th,td{padding:9px 8px;text-align:left;white-space:nowrap;border-bottom:1px solid #ffffff18}
+th{background:#061638;color:var(--gold)}
+tbody tr:nth-child(even){background:#ffffff08}
+tbody tr:first-child{background:#a77c092b}
+td b{color:var(--gold)}
+.list div{
+display:flex;justify-content:space-between;gap:8px;
+padding:11px;border-bottom:1px solid #ffffff18;font-size:13px;
+}
+.list b{color:var(--gold)}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.banner{
+padding:20px 8px;text-align:center;
+background:linear-gradient(110deg,#06112c,#123b89,#06112c);
+border:2px solid var(--gold);border-radius:11px;margin-bottom:12px;
+}
+.banner .cup{font-size:45px}
+.banner h2{color:var(--gold);margin:5px;font-size:22px}
+.banner p{font-style:italic}
+.status{color:#20ff65}
+footer{
+background:#020817;border-top:2px solid var(--gold);
+padding:16px 8px;text-align:center;font-size:12px;
+}
+@media(max-width:650px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.dual{grid-template-columns:1fr}
+.wrap{padding:7px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <h1>WAZEE WA TRICK LEAGUE</h1>
-  <div class="sub">EFOOTBALL CHAMPIONSHIP · 2026</div>
+<div class="crown">👑</div>
+<h1>WAZEE WA TRIC LEAGUE</h1>
+<div class="sub">EFOOTBALL CHAMPIONSHIP · 2026</div>
+<div class="motto">⚽ Play · Win · Grow Together ⚽</div>
 </header>
 
 <nav id="tabs">
-  <button class="active" data-p="home">Home</button>
-  <button data-p="league">League</button>
-  <button data-p="results">Results</button>
-  <button data-p="fixtures">Fixtures</button>
-  <button data-p="scorers">Top Scorers</button>
+<button class="active" data-p="home">🏠 Home</button>
+<button data-p="league">🏆 League</button>
+<button data-p="results">⚽ Results</button>
+<button data-p="fixtures">📅 Fixtures</button>
+<button data-p="scorers">🥇 Top Scorers</button>
+<button data-p="stats">📊 Player Stats</button>
+<button data-p="about">ℹ️ About</button>
 </nav>
 
 <div class="wrap">
-  <section id="home" class="panel active">
-    <div class="grid">
-      <div class="card">Total Matches<b id="kMatches">0</b></div>
-      <div class="card">Total Goals<b id="kGoals">0</b></div>
-    </div>
-    <div class="box">
-      <div class="head"><span>MATCHES SHEET</span><span id="rCount">0 rows</span></div>
-      <div class="scroll"><table id="tAll"><thead></thead><tbody></tbody></table></div>
-    </div>
-    <div class="box">
-      <div class="head"><span>TOP SCORERS</span><span>CSV</span></div>
-      <div class="list" id="lScorers"></div>
-    </div>
-    <div class="box">
-      <div class="head"><span>TOP ASSISTS</span><span>CSV</span></div>
-      <div class="list" id="lAssists"></div>
-    </div>
-  </section>
 
-  <section id="league" class="panel">
-    <div class="box">
-      <div class="head"><span>STANDINGS</span><span id="sCount">0</span></div>
-      <div class="scroll">
-        <table id="tTable">
-          <thead><tr><th>#</th><th>PLAYER</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>PTS</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+<section id="home" class="panel active">
 
-  <section id="results" class="panel">
-    <div class="box">
-      <div class="head"><span>RESULTS</span><span id="resCount">0</span></div>
-      <div class="scroll">
-        <table id="tRes">
-          <thead><tr><th>DATE</th><th>PLAYER 1</th><th>SCORE</th><th>PLAYER 2</th><th>SCORER</th><th>ASSISTS</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="fixtures" class="panel">
-    <div class="box">
-      <div class="head"><span>FIXTURES</span><span id="fixCount">0</span></div>
-      <div class="scroll">
-        <table id="tFix">
-          <thead><tr><th>DATE</th><th>PLAYER 1</th><th>VS</th><th>PLAYER 2</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="scorers" class="panel">
-    <div class="box"><div class="head"><span>TOP SCORERS</span><span>LIVE</span></div><div class="list" id="lScorers2"></div></div>
-    <div class="box"><div class="head"><span>TOP ASSISTS</span><span>LIVE</span></div><div class="list" id="lAssists2"></div></div>
-  </section>
+<div class="grid">
+<div class="card"><div class="ico">🏆</div><small>Total Teams</small><b id="kTeams">0</b></div>
+<div class="card"><div class="ico">⚽</div><small>Total Matches</small><b id="kMatches">0</b></div>
+<div class="card"><div class="ico">🥅</div><small>Total Goals</small><b id="kGoals">0</b></div>
+<div class="card"><div class="ico">🔴</div><small>League Status</small><b class="status">LIVE</b></div>
 </div>
 
-<footer>Heshima Kwanza, Ushindani Baadaye! · <span id="status">Inapakia...</span></footer>
+<div class="box">
+<div class="head"><span>🏆 LEAGUE TABLE</span><span>STANDINGS</span></div>
+<div class="scroll">
+<table id="tTable">
+<thead><tr><th>#</th><th>PLAYER</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>PTS</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+
+<div class="dual">
+<div class="box">
+<div class="head"><span>🥇 TOP SCORERS</span><span>GOALS</span></div>
+<div class="list" id="lScorers"></div>
+</div>
+<div class="box">
+<div class="head"><span>🎯 TOP ASSISTS</span><span>ASSISTS</span></div>
+<div class="list" id="lAssists"></div>
+</div>
+<div class="box">
+<div class="head"><span>🧤 CLEAN SHEETS</span><span>RECORDS</span></div>
+<div class="list" id="lClean"></div>
+</div>
+<div class="box">
+<div class="head"><span>⚽ RECENT RESULTS</span><span>LAST 5</span></div>
+<div class="list" id="lRecent"></div>
+</div>
+</div>
+
+<div class="box">
+<div class="head"><span>📅 UPCOMING FIXTURES</span><span>FIXTURES</span></div>
+<div class="list" id="lUpcoming"></div>
+</div>
+
+<div class="banner">
+<div class="cup">🏆</div>
+<h2>WAZEE WA TRIC LEAGUE</h2>
+<h2>CHAMPIONSHIP 2026</h2>
+<p>Play · Win · Grow Together</p>
+</div>
+</section>
+
+<section id="league" class="panel">
+<div class="box">
+<div class="head"><span>🏆 OFFICIAL LEAGUE TABLE</span><span id="sCount">0 PLAYERS</span></div>
+<div class="scroll">
+<table id="tLeague">
+<thead><tr><th>#</th><th>PLAYER</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>PTS</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="results" class="panel">
+<div class="box">
+<div class="head"><span>⚽ MATCH RESULTS</span><span id="resCount">0</span></div>
+<div class="scroll">
+<table id="tRes">
+<thead><tr><th>DATE</th><th>PLAYER 1</th><th>SCORE</th><th>PLAYER 2</th><th>SCORERS</th><th>ASSISTS</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="fixtures" class="panel">
+<div class="box">
+<div class="head"><span>📅 UPCOMING FIXTURES</span><span id="fixCount">0</span></div>
+<div class="scroll">
+<table id="tFix">
+<thead><tr><th>DATE</th><th>PLAYER 1</th><th>VS</th><th>PLAYER 2</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="scorers" class="panel">
+<div class="dual">
+<div class="box"><div class="head"><span>🥇 TOP SCORERS</span><span>GOALS</span></div><div class="list" id="lScorers2"></div></div>
+<div class="box"><div class="head"><span>🎯 TOP ASSISTS</span><span>ASSISTS</span></div><div class="list" id="lAssists2"></div></div>
+</div>
+</section>
+
+<section id="stats" class="panel">
+<div class="box">
+<div class="head"><span>📊 PLAYER STATISTICS</span><span>2026</span></div>
+<div class="list" id="lStats"></div>
+</div>
+</section>
+
+<section id="about" class="panel">
+<div class="banner">
+<div class="cup">👑</div>
+<h2>WAZEE WA TRIC LEAGUE</h2>
+<p>EFOOTBALL CHAMPIONSHIP 2026</p>
+</div>
+<div class="box">
+<div class="head">ℹ️ ABOUT OUR LEAGUE</div>
+<div class="list">
+<div><span>Competition</span><b>eFootball</b></div>
+<div><span>Season</span><b>2026</b></div>
+<div><span>League</span><b>Wazee Wa Tric</b></div>
+<div><span>Motto</span><b>Play · Win · Grow Together</b></div>
+</div>
+</div>
+</section>
+
+</div>
+
+<footer>
+👥 GROUP: WAZEE WA TRIC LEAGUE
+<br><br>
+<span style="color:#ffcf18;font-size:17px">Heshima Kwanza, Ushindani Baadaye!</span>
+<br><br>
+<span id="status">Inapakia data...</span>
+</footer>
 
 <script>
+
 const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vQ42vpY5kO29E1oqR-O6bAEL4p7Bkfjebs9EwxD8WxewTyOpbNuCACXpHbyPm83f0rvy39RVV3DIoqo/pub?output=csv";
 
 function parseCSV(t){
-  const out=[];let r=[],v="",q=false;
-  for(let i=0;i<t.length;i++){
-    const c=t[i],n=t[i+1];
-    if(c=='"'&&q&&n=='"'){v+='"';i++;}
-    else if(c=='"'){q=!q;}
-    else if(c==','&&!q){r.push(v.trim());v="";}
-    else if((c=='\n'||c=='\r')&&!q){if(c=='\r'&&n=='\n')i++;r.push(v.trim());if(r.some(x=>x!==''))out.push(r);r=[];v="";}
-    else v+=c;
-  }
-  if(v.length||r.length){r.push(v.trim());if(r.some(x=>x!==''))out.push(r);}
-  return out;
+const out=[];let r=[],v="",q=false;
+for(let i=0;i<t.length;i++){
+const c=t[i],n=t[i+1];
+if(c=='"'&&q&&n=='"'){v+='"';i++;}
+else if(c=='"'){q=!q;}
+else if(c==','&&!q){r.push(v.trim());v="";}
+else if((c=='\n'||c=='\r')&&!q){
+if(c=='\r'&&n=='\n')i++;
+r.push(v.trim());
+if(r.some(x=>x!==''))out.push(r);
+r=[];v="";
+}else v+=c;
 }
-const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const splitN=s=>String(s||'').split(/[,;/\n]+/).map(x=>x.replace(/\(.*?\)/g,'').trim()).filter(Boolean);
+if(v.length||r.length){r.push(v.trim());if(r.some(x=>x!==''))out.push(r);}
+return out;
+}
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[m]));
+
+function splitN(s){
+return String(s||'').split(/[,;/\n]+/)
+.map(x=>x.replace(/\(.*?\)/g,'').trim()).filter(Boolean);
+}
 
 function leaders(body,idx,ids){
-  const m=new Map();
-  body.forEach(r=>splitN(r[idx]).forEach(n=>m.set(n,(m.get(n)||0)+1)));
-  const arr=[...m.entries()].sort((a,b)=>b[1]-a[1]);
-  const h=arr.length?arr.map(([n,c],i)=>`<div><span>${i+1}. ${esc(n)}</span><b>${c}</b></div>`).join(''):'<div>Hakuna rekodi.</div>';
-  ids.forEach(id=>document.getElementById(id).innerHTML=h);
+const m=new Map();
+body.forEach(r=>{
+splitN(r[idx]).forEach(n=>m.set(n,(m.get(n)||0)+1));
+});
+const arr=[...m.entries()].sort((a,b)=>b[1]-a[1]);
+const html=arr.length
+?arr.slice(0,10).map(([n,c],i)=>`<div><span>${i+1}. ${esc(n)}</span><b>${c}</b></div>`).join('')
+:'<div>Hakuna rekodi.</div>';
+ids.forEach(id=>document.getElementById(id).innerHTML=html);
 }
 
 async function load(){
-  try{
-    const res=await fetch(CSV_URL+(CSV_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
-    if(!res.ok)throw 0;
-    const rows=parseCSV(await res.text());
-    if(!rows.length)return;
-    const h=rows[0],b=rows.slice(1);
-    document.querySelector('#tAll thead').innerHTML='<tr>'+h.map(x=>`<th>${esc(x)}</th>`).join('')+'</tr>';
-    document.querySelector('#tAll tbody').innerHTML=b.length?b.map(r=>'<tr>'+h.map((_,i)=>`<td>${esc(r[i]??'')}</td>`).join('')+'</tr>').join(''):`<tr><td colspan="${h.length}">Hakuna data.</td></tr>`;
-    document.getElementById('rCount').textContent=b.length+' rows';
+try{
+const res=await fetch(CSV_URL+'&t='+Date.now(),{cache:'no-store'});
+if(!res.ok)throw new Error('Data haijapatikana');
 
-    const map=new Map(),resRows=[],fixRows=[];
-    const ensure=n=>{if(!map.has(n))map.set(n,{n,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});return map.get(n);};
-    let goals=0,played=0;
+const rows=parseCSV(await res.text());
+if(!rows.length)throw new Error('Google Sheets haina data');
 
-    b.forEach(r=>{
-      const d=r[0]||'-',p1=(r[1]||'').trim(),p2=(r[2]||'').trim();
-      if(!p1||!p2)return;
-      const g1s=(r[3]??'').trim(),g2s=(r[4]??'').trim();
-      const ok=g1s!==''&&g2s!==''&&!isNaN(Number(g1s))&&!isNaN(Number(g2s));
-      if(!ok){fixRows.push({d,p1,p2});return;}
-      const g1=Number(g1s),g2=Number(g2s);
-      goals+=g1+g2;played++;
-      resRows.push({d,p1,p2,g1,g2,sc:r[5]||'-',as:r[6]||'-'});
-      const t1=ensure(p1),t2=ensure(p2);
-      t1.p++;t2.p++;t1.gf+=g1;t1.ga+=g2;t2.gf+=g2;t2.ga+=g1;
-      if(g1>g2){t1.w++;t1.pts+=3;t2.l++;}
-      else if(g2>g1){t2.w++;t2.pts+=3;t1.l++;}
-      else{t1.d++;t2.d++;t1.pts++;t2.pts++;}
-    });
+const h=rows[0],b=rows.slice(1);
+const map=new Map(),resRows=[],fixRows=[];
+const ensure=n=>{
+if(!map.has(n))map.set(n,{n,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0,cs:0});
+return map.get(n);
+};
 
-    const st=[...map.values()].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);
-    document.getElementById('sCount').textContent=st.length+' players';
-    document.querySelector('#tTable tbody').innerHTML=st.length?st.map((t,i)=>`<tr><td>${i+1}</td><td><b>${esc(t.n)}</b></td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf}</td><td>${t.ga}</td><td>${t.gf-t.ga}</td><td><b>${t.pts}</b></td></tr>`).join(''):'<tr><td colspan="10">Hakuna msimamo.</td></tr>';
+let goals=0,played=0;
 
-    document.getElementById('resCount').textContent=resRows.length;
-    document.querySelector('#tRes tbody').innerHTML=resRows.length?resRows.map(m=>`<tr><td>${esc(m.d)}</td><td>${esc(m.p1)}</td><td><b>${m.g1}-${m.g2}</b></td><td>${esc(m.p2)}</td><td>${esc(m.sc)}</td><td>${esc(m.as)}</td></tr>`).join(''):'<tr><td colspan="6">Hakuna matokeo.</td></tr>';
+b.forEach(r=>{
+const d=r[0]||'-';
+const p1=(r[1]||'').trim();
+const p2=(r[2]||'').trim();
+if(!p1||!p2)return;
 
-    document.getElementById('fixCount').textContent=fixRows.length;
-    document.querySelector('#tFix tbody').innerHTML=fixRows.length?fixRows.map(f=>`<tr><td>${esc(f.d)}</td><td>${esc(f.p1)}</td><td>VS</td><td>${esc(f.p2)}</td></tr>`).join(''):'<tr><td colspan="4">Hakuna ratiba.</td></tr>';
+const a=(r[3]??'').trim();
+const z=(r[4]??'').trim();
+const ok=a!==''&&z!==''&&!isNaN(Number(a))&&!isNaN(Number(z));
 
-    document.getElementById('kMatches').textContent=played||b.length;
-    document.getElementById('kGoals').textContent=goals;
-    leaders(b,5,['lScorers','lScorers2']);
-    
+if(!ok){fixRows.push({d,p1,p2});return;}
+
+const g1=Number(a),g2=Number(z);
+goals+=g1+g2;played++;
+
+resRows.push({d,p1,p2,g1,g2,sc:r[5]||'-',as:r[6]||'-'});
+
+const t1=ensure(p1),t2=ensure(p2);
+t1.p++;t2.p++;
+t1.gf+=g1;t1.ga+=g2;
+t2.gf+=g2;t2.ga+=g1;
+
+if(g1>g2){t1.w++;t1.pts+=3;t2.l++;}
+else if(g2>g1){t2.w++;t2.pts+=3;t1.l++;}
+else{t1.d++;t2.d++;t1.pts++;t2.pts++;}
+
+if(g2===0)t1.cs++;
+if(g1===0)t2.cs++;
+});
+
+const st=[...map.values()].sort((a,b)=>
+b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf
+);
+
+const tableHTML=st.length?st.map((t,i)=>`
+<tr>
+<td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td>
+<td><b>${esc(t.n)}</b></td>
+<td>${t.p}</td><td>${t.w}</td><td>${t.d}</td>
+<td>${t.l}</td><td>${t.gf}</td><td>${t.ga}</td>
+<td>${t.gf-t.ga>0?'+':''}${t.gf-t.ga}</td>
+<td><b>${t.pts}</b></td>
+</tr>`).join(''):'<tr><td colspan="10">Hakuna msimamo.</td></tr>';
+
+document.querySelector('#tTable tbody').innerHTML=tableHTML;
+document.querySelector('#tLeague tbody').innerHTML=tableHTML;
+
+document.getElementById('sCount').textContent=st.length+' PLAYERS';
+document.getElementById('kTeams').textContent=st.length;
+document.getElementById('kMatches').textContent=played;
+document.getElementById('kGoals').textContent=goals;
+
+document.getElementById('resCount').textContent=resRows.length;
+
+document.querySelector('#tRes tbody').innerHTML=resRows.length
+?resRows.map(m=>`
+<tr>
+<td>${esc(m.d)}</td><td>${esc(m.p1)}</td>
+<td><b>${m.g1} - ${m.g2}</b></td>
+<td>${esc(m.p2)}</td><td>${esc(m.sc)}</td><td>${esc(m.as)}</td>
+</tr>`).join('')
+:'<tr><td colspan="6">Hakuna matokeo.</td></tr>';
+
+document.getElementById('fixCount').textContent=fixRows.length;
+
+document.querySelector('#tFix tbody').innerHTML=fixRows.length
+?fixRows.map(f=>`
+<tr><td>${esc(f.d)}</td><td>${esc(f.p1)}</td>
+<td>VS</td><td>${esc(f.p2)}</td></tr>`).join('')
+:'<tr><td colspan="4">Hakuna ratiba.</td></tr>';
+
+leaders(b,5,['lScorers','lScorers2']);
+leaders(b,6,['lAssists','lAssists2']);
+
+const clean=[...st].sort((a,b)=>b.cs-a.cs);
+document.getElementById('lClean').innerHTML=clean.length
+?clean.map((t,i)=>`<div><span>${i+1}. ${esc(t.n)}</span><b>${t.cs}</b></div>`).join('')
+:'<div>Hakuna rekodi.</div>';
+
+document.getElementById('lRecent').innerHTML=resRows.length
+?[...resRows].reverse().slice(0,5).map(m=>
+`<div><span>${esc(m.p1)} ${m.g1}-${m.g2} ${esc(m.p2)}</span><b>${esc(m.d)}</b></div>`
+).join('')
+:'<div>Hakuna matokeo.</div>';
+
+document.getElementById('lUpcoming').innerHTML=fixRows.length
+?fixRows.slice(0,8).map(f=>
+`<div><span>${esc(f.p1)} VS ${esc(f.p2)}</span><b>${esc(f.d)}</b></div>`
+).join('')
+:'<div>Hakuna ratiba.</div>';
+
+document.getElementById('lStats').innerHTML=st.length
+?st.map(t=>`<div><span>${esc(t.n)}</span><b>${t.p} MP · ${t.gf} GF · ${t.pts} PTS</b></div>`).join('')
+:'<div>Hakuna statistics.</div>';
+
+document.getElementById('status').textContent='🟢 Data updated successfully';
+
+}catch(e){
+document.getElementById('status').textContent='🔴 Imeshindwa kupakia data. Angalia internet au Google Sheets.';
+console.error(e);
+}
+}
+
+document.querySelectorAll('#tabs button').forEach(btn=>{
+btn.addEventListener('click',()=>{
+document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById(btn.dataset.p).classList.add('active');
+});
+});
+
+load();
+setInterval(load,60000);
+
+</script>
+</body>
+</html>
