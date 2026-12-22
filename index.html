@@ -14,299 +14,220 @@
       --cyan: #38bdf8;
       --green: #22c55e;
       --text: #f8fafc;
+      --muted: #cbd5e1;
       --line: rgba(250, 204, 21, 0.35);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #0d3b9e 0%, var(--bg) 62%);
+      background: radial-gradient(circle at top, #0d2a75 0%, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
     }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 14px;
-      background: #010717;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.85rem;
-    }
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #4ade80;
-      font-weight: 700;
-    }
-    .dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: var(--green); box-shadow: 0 0 10px var(--green);
-    }
-    .hero {
-      text-align: center;
-      padding: 22px 14px;
-      background: linear-gradient(90deg, #041336 0%, #0e3a99 50%, #041336 100%);
-      border-bottom: 3px solid var(--gold);
-    }
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(1.4rem, 4vw, 2.5rem);
-      font-weight: 900;
-      color: var(--gold);
-      text-shadow: 0 3px 12px rgba(0,0,0,0.65);
-      letter-spacing: 0.8px;
-    }
-    .hero .tag {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 4px 14px;
-      border-radius: 999px;
-      background: var(--gold);
-      color: #09132b;
-      font-weight: 800;
-      font-size: 0.82rem;
-    }
-    .hero p { margin: 8px 0 0; color: #e2e8f0; font-style: italic; font-size: 0.92rem; }
 
-    .nav {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 8px 12px;
-      background: #030d26;
+    .topbar {
+      padding: 18px 14px 14px;
+      text-align: center;
       border-bottom: 1px solid var(--line);
+      background: rgba(2, 11, 36, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
     }
-    .nav button {
-      background: var(--panel);
-      color: #e2e8f0;
-      border: 1px solid rgba(148,163,184,0.25);
-      border-radius: 8px;
-      padding: 8px 12px;
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      margin: 0;
+    }
+
+    .pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid var(--line);
+      color: var(--gold);
+      font-size: 0.75rem;
       font-weight: 700;
-      font-size: 0.82rem;
-      white-space: nowrap;
+      letter-spacing: 0.4px;
+    }
+
+    .tagline {
+      margin: 6px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 12px;
+      background: rgba(7, 25, 71, 0.8);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tabs button {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--panel);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
       cursor: pointer;
     }
-    .nav button.active {
+
+    .tabs button.active {
       background: var(--gold);
-      color: #071229;
+      color: #020b24;
       border-color: var(--gold);
     }
 
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 14px; }
-    .kpis {
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 12px 28px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin-bottom: 14px;
     }
+
     .kpi {
-      background: linear-gradient(180deg, var(--panel-2), var(--panel));
-      border: 1px solid var(--line);
+      background: var(--panel);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 12px;
-      padding: 12px;
+      padding: 14px;
       text-align: center;
     }
-    .kpi .label { font-size: 0.78rem; color: #cbd5e1; }
-    .kpi .val { font-size: 1.45rem; font-weight: 900; color: var(--gold); margin-top: 4px; }
 
-    .grid-main {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 12px;
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
-    @media (max-width: 860px) { .grid-main { grid-template-columns: 1fr; } }
+
+    .kpi-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .kpi-val.green { color: var(--green); }
 
     .box {
       background: var(--panel);
-      border: 1.5px solid var(--line);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 12px;
+      margin-bottom: 14px;
       overflow: hidden;
-      margin-bottom: 12px;
     }
+
     .box-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 12px;
-      background: linear-gradient(90deg, #0b2566, #07173d);
-      border-bottom: 1px solid var(--line);
+      padding: 11px 14px;
+      background: var(--panel-2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.4px;
       color: var(--gold);
-      font-size: 0.92rem;
     }
-    .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 8px 9px; border-bottom: 1px solid rgba(148,163,184,0.16); text-align: left; }
-    th { color: var(--cyan); background: #04102b; font-size: 0.76rem; }
-    tr.top1 td { background: rgba(250, 204, 21, 0.16); font-weight: 700; color: #fef08a; }
 
-    .side-stack { display: grid; gap: 12px; }
-    .leader-list { padding: 8px 12px; display: grid; gap: 6px; font-size: 0.86rem; }
-    .leader-row {
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(255,255,255,0.04); padding: 7px 10px; border-radius: 8px;
+    .badge {
+      font-size: 0.75rem;
+      color: var(--cyan);
+      font-weight: 700;
     }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--gold);
+      background: rgba(2, 11, 36, 0.55);
+      font-size: 0.78rem;
+      letter-spacing: 0.4px;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .leader-list { padding: 10px 14px; }
+    .leader-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+    }
+    .leader-row:last-child { border-bottom: none; }
+    .empty { color: var(--muted); padding: 8px 0; font-size: 0.88rem; }
+
     .footer {
       text-align: center;
-      padding: 12px;
-      color: #cbd5e1;
-      font-size: 0.82rem;
-      border-top: 1px solid var(--line);
-      background: #010717;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 14px 10px 24px;
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <strong>WAZEE WA TRICK LEAGUE 2026</strong>
-    <span class="live-pill"><span class="dot"></span> <span id="syncText">Live</span></span>
-  </div>
-
-  <header class="hero">
-    <h1>WAZEE WA TRICK LEAGUE</h1>
-    <div class="tag">EFOOTBALL CHAMPIONSHIP • 2026</div>
-    <p>Play • Win • Grow Together</p>
+  <header class="topbar">
+    <h1 class="brand">WAZEE WA TRICK LEAGUE</h1>
+    <div class="pill">EFOOTBALL CHAMPIONSHIP · 2026</div>
+    <p class="tagline">Play · Win · Grow Together</p>
   </header>
 
-  <nav class="nav" id="tabs">
-    <button class="active" data-tab="home">Home</button>
-    <button data-tab="league">League</button>
-    <button data-tab="results">Results</button>
-    <button data-tab="fixtures">Fixtures</button>
-    <button data-tab="scorers">Top Scorers</button>
-    <button data-tab="assists">Top Assists</button>
-    <button data-tab="sheets">Clean Sheets</button>
+  <nav class="tabs" id="tabs">
+    <button class="active" data-panel="panelHome">Home</button>
+    <button data-panel="panelLeague">League</button>
+    <button data-panel="panelResults">Results</button>
+    <button data-panel="panelFixtures">Fixtures</button>
+    <button data-panel="panelScorers">Top Scorers</button>
   </nav>
 
-  <main class="wrap">
-    <section class="kpis">
-      <div class="kpi"><div class="label">Total Matches</div><div class="val" id="kpiMatches">-</div></div>
-      <div class="kpi"><div class="label">Current Season</div><div class="val">2026</div></div>
-      <div class="kpi"><div class="label">League Status</div><div class="val" style="color:#4ade80;font-size:1.1rem;">Ongoing</div></div>
-      <div class="kpi"><div class="label">Total Goals Logged</div><div class="val" id="kpiGoals">-</div></div>
-    </section>
-
-    <div class="grid-main">
-      <section class="box" id="panelTable">
-        <div class="box-head"><span>LEAGUE / MATCHES SHEET</span><span id="rowCount">0 rows</span></div>
-        <div class="table-scroll">
-          <table id="mainTable"><thead></thead><tbody></tbody></table>
-        </div>
-      </section>
-
-      <div class="side-stack">
-        <section class="box">
-          <div class="box-head"><span>TOP SCORERS</span><span>CSV</span></div>
-          <div class="leader-list" id="scorersBox">Inapakia...</div>
-        </section>
-        <section class="box">
-          <div class="box-head"><span>TOP ASSISTS</span><span>CSV</span></div>
-          <div class="leader-list" id="assistsBox">Inapakia...</div>
-        </section>
-      </div>
-    </div>
-  </main>
-
-  <footer class="footer">
-    Heshima Kwanza, Ushindani Baadaye! • <span id="updatedAt">Inasubiri data...</span>
-  </footer>
-
-  <script>
-    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ42vpY5kO29E1oqR-06bAEL4p7Bkfjebs9EwxD8WxewTyOpbNuCACXpHbyPm83f0rvy39RVV3DIoqo/pub?output=csv";
-
-    function parseCSV(text) {
-      const rows = [];
-      let row = [], val = "", q = false;
-      for (let i = 0; i < text.length; i++) {
-        const c = text[i], n = text[i + 1];
-        if (c === '"' && q && n === '"') { val += '"'; i++; }
-        else if (c === '"') q = !q;
-        else if (c === "," && !q) { row.push(val.trim()); val = ""; }
-        else if ((c === "\n" || c === "\r") && !q) {
-          if (c === "\r" && n === "\n") i++;
-          row.push(val.trim());
-          if (row.some(x => x !== "")) rows.push(row);
-          row = []; val = "";
-        } else val += c;
-      }
-      if (val.length || row.length) {
-        row.push(val.trim());
-        if (row.some(x => x !== "")) rows.push(row);
-      }
-      return rows;
-    }
-
-    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-
-    function renderLeaders(headers, body, targetColName, elId, unit) {
-      const idx = headers.findIndex(h => h.toUpperCase().includes(targetColName));
-      const el = document.getElementById(elId);
-      if (idx === -1) { el.innerHTML = "Hakuna safu ya " + targetColName + " kwenye Sheet1."; return; }
-      const map = new Map();
-      for (const r of body) {
-        const name = (r[idx] || "").trim();
-        if (!name || name === "-") continue;
-        map.set(name, (map.get(name) || 0) + 1);
-      }
-      const top = [...map.entries()].sort((a,b) => b[1]-a[1]).slice(0,5);
-      el.innerHTML = top.length
-        ? top.map(([name, count], i) => `<div class="leader-row"><span>#${i+1} ${esc(name)}</span><strong>${count} ${unit}</strong></div>`).join("")
-        : "Bado hakuna rekodi.";
-    }
-
-    async function loadLeague() {
-      try {
-        const res = await fetch(CSV_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("Fetch failed");
-        const rows = parseCSV(await res.text());
-        if (!rows.length) return;
-
-        const headers = rows[0];
-        const body = rows.slice(1);
-
-        document.querySelector("#mainTable thead").innerHTML =
-          "<tr>" + headers.map(h => `<th>${esc(h)}</th>`).join("") + "</tr>";
-
-        document.querySelector("#mainTable tbody").innerHTML = body
-          .map((r, i) => `<tr class="${i===0?'top1':''}">` + headers.map((_, c) => `<td>${esc(r[c] || "")}</td>`).join("") + "</tr>")
-          .join("");
-
-        document.getElementById("kpiMatches").textContent = body.length;
-        document.getElementById("rowCount").textContent = body.length + " rows";
-
-        const g1 = headers.findIndex(h => h.toUpperCase().includes("GOALS 1"));
-        const g2 = headers.findIndex(h => h.toUpperCase().includes("GOALS 2"));
-        let goals = 0;
-        for (const r of body) {
-          if (g1 > -1) goals += Number(r[g1]) || 0;
-          if (g2 > -1) goals += Number(r[g2]) || 0;
-        }
-        document.getElementById("kpiGoals").textContent = goals;
-
-        renderLeaders(headers, body, "SCORER", "scorersBox", "Goals");
-        renderLeaders(headers, body, "ASSISTS", "assistsBox", "Assists");
-
-        document.getElementById("syncText").textContent = "Live";
-        document.getElementById("updatedAt").textContent = "Imesasishwa: " + new Date().toLocaleTimeString();
-      } catch (e) {
-        document.getElementById("syncText").textContent = "Check CSV";
-        document.getElementById("updatedAt").textContent = "Hakikisha CSV_URL imewekwa vizuri.";
-      }
-    }
-
-    document.querySelectorAll("#tabs button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#tabs button").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("panelTable").scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-    });
-
-    loadLeague();
-    setInterval(loadLeague, 60000);
-  </script>
-</body>
-</html>
+  <main>
+    <section class="panel active" id="panelHome">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Total Matches</div>
+          <div class="kpi-val" id="kpiMatches">0
