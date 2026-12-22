@@ -32,7 +32,7 @@
       padding: 18px 14px 14px;
       text-align: center;
       border-bottom: 1px solid var(--line);
-      background: rgba(2, 11, 36, 0.85);
+      background: rgba(2, 11, 36, 0.88);
       position: sticky;
       top: 0;
       z-index: 20;
@@ -72,7 +72,7 @@
       gap: 8px;
       overflow-x: auto;
       padding: 10px 12px;
-      background: rgba(7, 25, 71, 0.8);
+      background: rgba(7, 25, 71, 0.88);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       scrollbar-width: none;
     }
@@ -230,4 +230,144 @@
       <div class="kpi-grid">
         <div class="kpi">
           <div class="kpi-label">Total Matches</div>
-          <div class="kpi-val" id="kpiMatches">0
+          <div class="kpi-val" id="kpiMatches">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Current Season</div>
+          <div class="kpi-val">2026</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">League Status</div>
+          <div class="kpi-val green">Ongoing</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Total Goals Logged</div>
+          <div class="kpi-val" id="kpiGoals">0</div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <span>LEAGUE / MATCHES SHEET</span>
+          <span class="badge" id="rowCount">0 rows</span>
+        </div>
+        <div class="table-wrap">
+          <table id="mainTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <span>TOP SCORERS</span>
+          <span class="badge">CSV</span>
+        </div>
+        <div class="leader-list" id="scorersBox">
+          <div class="empty">Inapakia...</div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <span>TOP ASSISTS</span>
+          <span class="badge">CSV</span>
+        </div>
+        <div class="leader-list" id="assistsBox">
+          <div class="empty">Inapakia...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panelLeague">
+      <div class="box">
+        <div class="box-head">
+          <span>MSIMAMO WA LIGI (STANDINGS)</span>
+          <span class="badge" id="standingsCount">0 players</span>
+        </div>
+        <div class="table-wrap">
+          <table id="standingsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>PLAYER</th>
+                <th>P</th>
+                <th>W</th>
+                <th>D</th>
+                <th>L</th>
+                <th>GF</th>
+                <th>GA</th>
+                <th>GD</th>
+                <th>PTS</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panelResults">
+      <div class="box">
+        <div class="box-head">
+          <span>MATOKEO (RESULTS)</span>
+          <span class="badge" id="resultsCount">0 matches</span>
+        </div>
+        <div class="table-wrap">
+          <table id="resultsTable">
+            <thead>
+              <tr>
+                <th>DATE</th>
+                <th>PLAYER 1</th>
+                <th>SCORE</th>
+                <th>PLAYER 2</th>
+                <th>SCORER</th>
+                <th>ASSISTS</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panelFixtures">
+      <div class="box">
+        <div class="box-head">
+          <span>RATIBA (FIXTURES)</span>
+          <span class="badge" id="fixturesCount">0 pending</span>
+        </div>
+        <div class="table-wrap">
+          <table id="fixturesTable">
+            <thead>
+              <tr>
+                <th>DATE</th>
+                <th>PLAYER 1</th>
+                <th>VS</th>
+                <th>PLAYER 2</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panelScorers">
+      <div class="box">
+        <div class="box-head">
+          <span>TOP SCORERS</span>
+          <span class="badge">LIVE</span>
+        </div>
+        <div class="leader-list" id="scorersTabBox"></div>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <span>TOP ASSISTS</span>
+          <span class="badge">LIVE</span>
+        </div>
+        <div class="leader-list" id="assistsTabBox"></div>
+      </div>
+    </section>
+  </main>
