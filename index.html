@@ -277,16 +277,13 @@ padding:16px 8px;text-align:center;font-size:12px;
 <div class="list" style="margin-bottom:12px">
 <div><span>Chanzo cha mwisho</span><b id="admSource">-</b></div>
 <div><span>Muda wa mwisho kusoma</span><b id="admTime">-</b></div>
-<div><span>Firebase URL</span><b id="admFbState">Imeunganishwa</b></div>
+<div><span>Sheet ID</span><b id="admSheetId">1p2Hh9KtGCZyf8mViGCv-8wD6XGGag5ylWMAny7lb344</b></div>
 </div>
 <div class="admin-row">
 <button id="admRefreshBtn" class="admin-btn green" type="button">🔄 Force Sync Now</button>
 <button id="admToggleAutoBtn" class="admin-btn ghost" type="button">⏱ Auto-Refresh: ON</button>
 <button id="admLockBtn" class="admin-btn ghost" type="button">🔒 Funga Admin</button>
 </div>
-<p style="margin:12px 0 0 0;font-size:12px;color:#dce8ff">
-Kumbuka: PIN ya kwenye HTML inazuia mibofyo ya kawaida tu; ulinzi halisi wa kuandika data upo kwenye Firebase Rules na Apps Script.
-</p>
 </div>
 </div>
 </div>
@@ -304,12 +301,19 @@ Kumbuka: PIN ya kwenye HTML inazuia mibofyo ya kawaida tu; ulinzi halisi wa kuan
 
 <script>
 const ADMIN_PIN="2026";
-const FIREBASE_URL="https://wazee-wa-trick-league-default-rtdb.firebaseio.com/.json";
-const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vQ42vpY5kO29E1oqR-O6bAEL4p7Bkfjebs9EwxD8WxewTyOpbNuCACXpHbyPm83f0rvy39RVV3DIoqo/pub?output=csv";
+const SHEET_ID="1p2Hh9KtGCZyf8mViGCv-8wD6XGGag5ylWMAny7lb344";
+const SHEET_GID="0";
+
+// Link ya moja kwa moja ya CSV kutoka Sheet1 (gid=0) na Published CSV kama backup
+const CSV_URLS=[
+  `https://docs.google.com/spreadsheets/d/e/2PACX-1vQ42vpY5kO29E1oqR-O6bAEL4p7Bkfjebs9EwxD8WxewTyOpbNuCACXpHbyPm83f0rvy39RVV3DIoqo/pub?gid=${SHEET_GID}&single=true&output=csv`,
+  `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`,
+  `https://docs.google.com/spreadsheets/d/e/2PACX-1vQ42vpY5kO29E1oqR-O6bAEL4p7Bkfjebs9EwxD8WxewTyOpbNuCACXpHbyPm83f0rvy39RVV3DIoqo/pub?output=csv`
+];
 
 let autoTimer=null;
 let autoEnabled=true;
-let lastSource="-";
+let lastSource="Google Sheets";
 
 function parseCSV(t){
 const out=[];let r=[],v="",q=false;
@@ -351,26 +355,29 @@ ids.forEach(id=>document.getElementById(id).innerHTML=html);
 }
 
 async function getRows(){
-try{
-const fbRes=await fetch(FIREBASE_URL+'?t='+Date.now(),{cache:'no-store'});
-if(fbRes.ok){
-const fbData=await fbRes.json();
-if(Array.isArray(fbData)&&fbData.length>1){lastSource="Firebase RTDB";return fbData;}
-if(fbData&&Array.isArray(fbData.sheetData)&&fbData.sheetData.length>1){lastSource="Firebase RTDB";return fbData.sheetData;}
+let lastErr="";
+for(const url of CSV_URLS){
+  try{
+    const res=await fetch(url+'&t='+Date.now(),{cache:'no-store'});
+    if(!res.ok){lastErr='HTTP '+res.status;continue;}
+    const text=await res.text();
+    if(/^\s*<!doctype html|<html/i.test(text)){lastErr='Sheet imezuia CSV';continue;}
+    const rows=parseCSV(text);
+    if(rows.length>=2){
+      lastSource=url.includes('/d/e/')?'Google Sheets (Published)':'Google Sheets (Direct)';
+      return rows;
+    }
+    lastErr='Sheet haina data';
+  }catch(e){
+    lastErr=e.message;
+  }
 }
-}catch(e){}
-
-const res=await fetch(CSV_URL+'&t='+Date.now(),{cache:'no-store'});
-if(!res.ok)throw new Error('Data haijapatikana');
-lastSource="Google Sheets CSV";
-return parseCSV(await res.text());
+throw new Error(lastErr||'Imeshindwa kusoma Google Sheet');
 }
 
 async function load(){
 try{
 const rows=await getRows();
-if(!rows.length)throw new Error('Google Sheets haina data');
-
 const b=rows.slice(1);
 const map=new Map(),resRows=[],fixRows=[];
 const ensure=n=>{
@@ -481,7 +488,7 @@ document.getElementById('admSource').textContent=lastSource;
 document.getElementById('admTime').textContent=nowStr;
 
 }catch(e){
-document.getElementById('status').textContent='🔴 Imeshindwa kupakia data. Angalia internet au Google Sheets.';
+document.getElementById('status').textContent='🔴 '+e.message;
 console.error(e);
 }
 }
