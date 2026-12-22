@@ -277,7 +277,7 @@ padding:16px 8px;text-align:center;font-size:12px;
 <div class="list" style="margin-bottom:12px">
 <div><span>Chanzo cha mwisho</span><b id="admSource">-</b></div>
 <div><span>Muda wa mwisho kusoma</span><b id="admTime">-</b></div>
-<div><span>Sheet ID</span><b id="admSheetId">1p2Hh9KtGCZyf8mViGCv-8wD6XGGag5ylWMAny7lb344</b></div>
+<div><span>CSV URL</span><b id="admUrl">gid=0&single=true&output=csv</b></div>
 </div>
 <div class="admin-row">
 <button id="admRefreshBtn" class="admin-btn green" type="button">🔄 Force Sync Now</button>
@@ -301,19 +301,11 @@ padding:16px 8px;text-align:center;font-size:12px;
 
 <script>
 const ADMIN_PIN="2026";
-const SHEET_ID="1p2Hh9KtGCZyf8mViGCv-8wD6XGGag5ylWMAny7lb344";
-const SHEET_GID="0";
-
-// Link ya moja kwa moja ya CSV kutoka Sheet1 (gid=0) na Published CSV kama backup
-const CSV_URLS=[
-  `https://docs.google.com/spreadsheets/d/e/2PACX-1vQ42vpY5kO29E1oqR-O6bAEL4p7Bkfjebs9EwxD8WxewTyOpbNuCACXpHbyPm83f0rvy39RVV3DIoqo/pub?gid=${SHEET_GID}&single=true&output=csv`,
-  `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`,
-  `https://docs.google.com/spreadsheets/d/e/2PACX-1vQ42vpY5kO29E1oqR-O6bAEL4p7Bkfjebs9EwxD8WxewTyOpbNuCACXpHbyPm83f0rvy39RVV3DIoqo/pub?output=csv`
-];
+const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vQ42vpY5kO29E1oqR-06bAEL4p7Bkfjebs9EwxD8WxewTyOpbNuCACXpHbyPm83f0rvy39RVV3DIoqo/pub?gid=0&single=true&output=csv";
 
 let autoTimer=null;
 let autoEnabled=true;
-let lastSource="Google Sheets";
+let lastSource="Google Sheets CSV";
 
 function parseCSV(t){
 const out=[];let r=[],v="",q=false;
@@ -354,30 +346,15 @@ const html=arr.length
 ids.forEach(id=>document.getElementById(id).innerHTML=html);
 }
 
-async function getRows(){
-let lastErr="";
-for(const url of CSV_URLS){
-  try{
-    const res=await fetch(url+'&t='+Date.now(),{cache:'no-store'});
-    if(!res.ok){lastErr='HTTP '+res.status;continue;}
-    const text=await res.text();
-    if(/^\s*<!doctype html|<html/i.test(text)){lastErr='Sheet imezuia CSV';continue;}
-    const rows=parseCSV(text);
-    if(rows.length>=2){
-      lastSource=url.includes('/d/e/')?'Google Sheets (Published)':'Google Sheets (Direct)';
-      return rows;
-    }
-    lastErr='Sheet haina data';
-  }catch(e){
-    lastErr=e.message;
-  }
-}
-throw new Error(lastErr||'Imeshindwa kusoma Google Sheet');
-}
-
 async function load(){
 try{
-const rows=await getRows();
+const res=await fetch(CSV_URL+'&t='+Date.now(),{cache:'no-store'});
+if(!res.ok)throw new Error('HTTP '+res.status);
+const text=await res.text();
+if(/^\s*<!doctype html|<html/i.test(text))throw new Error('Sheet haijaruhusu CSV');
+const rows=parseCSV(text);
+if(rows.length<2)throw new Error('Sheet haina data');
+
 const b=rows.slice(1);
 const map=new Map(),resRows=[],fixRows=[];
 const ensure=n=>{
